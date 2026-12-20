@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srta. Bikini — Moda Praia</title>
+<meta name="description" content="Srta. Bikini (@srta.biquini), loja online de moda praia de Olinda/PE: biquínis, maiôs, saídas e acessórios com preço na vitrine. Monte seu pedido e envie pelo WhatsApp.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fdfcfa; --ink:#17302e; --muted:#5d726e; --teal:#0e5a54; --teal-deep:#083f3b;
+  --coral:#e4572e; --sand:#f3e9dc; --line:#e3ddd2; --card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08}
+button{font-family:inherit;cursor:pointer}
+
+header{position:sticky;top:0;z-index:40;background:rgba(253,252,250,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+[hidden]{display:none!important}
+.logo{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;text-decoration:none;line-height:1}
+.logo span{color:var(--coral)}
+.logo small{display:block;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:10px 2px}
+nav a:hover{color:var(--coral)}
+.bag-btn{position:relative;border:1px solid var(--ink);background:transparent;border-radius:999px;padding:10px 18px;font-size:14px;letter-spacing:.08em;min-height:44px;color:var(--ink)}
+.bag-btn:hover{background:var(--ink);color:#fff}
+.bag-count{position:absolute;top:-8px;right:-6px;background:var(--coral);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 5px}
+@media(max-width:760px){nav.main-nav{display:none}.logo{font-size:27px}}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:min(88vh,760px)}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:64px 56px 64px max(20px,calc((100vw - 1180px)/2 + 20px))}
+.hero-copy .kicker{letter-spacing:.4em;text-transform:uppercase;font-size:12px;color:var(--coral);margin-bottom:18px}
+.hero-copy h1{font-size:clamp(52px,7vw,92px)}
+.hero-copy h1 em{font-style:italic;color:var(--teal)}
+.hero-copy p{margin:22px 0 32px;font-size:18px;font-weight:300;color:var(--muted);max-width:46ch}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;border-radius:999px;padding:15px 30px;font-size:15px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid var(--teal);min-height:50px}
+.btn-solid{background:var(--teal);color:#fff}
+.btn-solid:hover{background:var(--teal-deep)}
+.btn-ghost{background:transparent;color:var(--teal)}
+.btn-ghost:hover{background:var(--sand)}
+.hero-img{position:relative;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:28% center}
+.hero-tag{position:absolute;left:22px;bottom:22px;background:rgba(253,252,250,.93);border-radius:14px;padding:14px 18px;max-width:270px}
+.hero-tag strong{font-family:'Cormorant Garamond',serif;font-size:22px;display:block;line-height:1.1}
+.hero-tag span{font-size:13px;color:var(--muted)}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:44px 20px 34px}
+  .hero-img{height:62vh}
+}
+
+.marquee{background:var(--teal-deep);color:#f6efe3;overflow:hidden;padding:13px 0}
+.marquee-track{display:flex;gap:48px;white-space:nowrap;width:max-content;animation:slide 26s linear infinite;font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
+
+section{padding:84px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:38px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(38px,5vw,56px)}
+.sec-head h2 em{font-style:italic;color:var(--coral)}
+.sec-head p{color:var(--muted);max-width:44ch;font-weight:300}
+
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.col-card{position:relative;border-radius:20px;overflow:hidden;text-decoration:none;aspect-ratio:3/4.1;display:block}
+.col-card img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .6s ease}
+.col-card:hover img{transform:scale(1.05)}
+.col-card .label{position:absolute;inset:auto 0 0 0;padding:56px 24px 22px;background:linear-gradient(transparent,rgba(6,38,35,.78));color:#fff}
+.col-card .label h3{font-size:34px}
+.col-card .label span{font-size:13px;letter-spacing:.22em;text-transform:uppercase;opacity:.9}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.col-card{aspect-ratio:4/3.4}}
+
+#vitrine{background:var(--sand)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.chip{border:1px solid var(--teal);background:transparent;color:var(--teal);border-radius:999px;padding:11px 22px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid{gap:14px}}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{position:relative;aspect-ratio:3/3.9;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.fav{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:999px;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.fav svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8}
+.fav[aria-pressed="true"] svg{fill:var(--coral);stroke:var(--coral)}
+.card .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .cat{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--coral)}
+.card h3{font-size:25px}
+.card .desc{font-size:14px;color:var(--muted);font-weight:300;flex:1}
+.sizes{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
+.size{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink)}
+.size[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.add{margin-top:10px;border:0;border-radius:999px;background:var(--coral);color:#fff;padding:14px 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;min-height:48px}
+.add:hover{background:#c9451f}
+.add.added{background:var(--teal)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0;font-size:17px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{border-top:2px solid var(--ink);padding-top:22px}
+.step .n{font-family:'Cormorant Garamond',serif;font-size:52px;color:var(--coral);line-height:1}
+.step h3{font-size:28px;margin:10px 0 8px}
+.step p{color:var(--muted);font-weight:300}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
+.panel{border-radius:20px;padding:36px}
+.panel.teal{background:var(--teal-deep);color:#eef5f1}
+.panel.white{background:#fff;border:1px solid var(--line)}
+.panel h3{font-size:34px;margin-bottom:16px}
+.panel ul{list-style:none;display:grid;gap:13px;font-weight:300}
+.panel li{padding-left:26px;position:relative}
+.panel li::before{content:"—";position:absolute;left:0;color:var(--coral)}
+.panel strong{font-weight:500}
+@media(max-width:760px){.duo{grid-template-columns:1fr}.panel{padding:28px 24px}}
+
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:20px 4px;font-family:'Cormorant Garamond',serif;font-size:26px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:'Jost',sans-serif;color:var(--coral);font-size:26px}
+details[open] summary::after{content:"–"}
+details p{padding:0 4px 22px;color:var(--muted);font-weight:300;max-width:65ch}
+
+footer{background:var(--ink);color:#e9e2d4;padding:64px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.foot .logo{color:#fff}
+.foot .logo small{color:#93a49d}
+.foot p{font-weight:300;max-width:38ch;color:#b9c4be;margin-top:12px}
+.foot nav{display:flex;flex-direction:column;gap:4px}
+.foot nav a{padding:8px 0}
+.foot-base{border-top:1px solid #2c4541;margin-top:44px;padding-top:22px;font-size:13px;color:#93a49d;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.scrim{position:fixed;inset:0;background:rgba(10,30,28,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,92vw);background:var(--bg);z-index:60;transform:translateX(105%);transition:transform .35s ease;display:flex;flex-direction:column;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:32px}
+.close{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:20px;color:var(--ink)}
+.drawer-items{flex:1;overflow:auto;padding:18px 24px;display:grid;gap:16px;align-content:start}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.item img{width:64px;height:80px;object-fit:cover;border-radius:9px}
+.item h4{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.1}
+.item span{font-size:13px;color:var(--muted)}
+.remove{border:0;background:transparent;color:var(--coral);font-size:13px;padding:12px 6px;min-height:44px}
+.drawer-empty{text-align:center;color:var(--muted);padding:48px 10px;font-weight:300}
+.drawer-foot{padding:20px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
+.drawer-foot p{font-size:13px;color:var(--muted)}
+.copy-btn{border:1px solid var(--teal);border-radius:999px;background:transparent;color:var(--teal);padding:14px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;min-height:50px}
+.copy-btn:hover:not(:disabled){background:var(--sand)}
+.copy-btn:disabled{border-color:#b9c4be;color:#93a49d;cursor:not-allowed}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:14px 24px;border-radius:999px;font-size:15px;z-index:70;transition:transform .35s ease;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+.hero-social{display:flex;align-items:center;gap:10px;margin-top:24px;font-size:16px;color:var(--muted);flex-wrap:wrap}
+.hero-social svg{width:21px;height:21px;fill:none;stroke:var(--coral);stroke-width:1.8;flex:none}
+.hero-social a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.insta{background:var(--teal-deep);color:#eef5f1}
+.insta-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.insta h2{font-size:clamp(38px,5vw,56px)}
+.insta h2 em{font-style:italic;color:#ffb59d}
+.insta p{margin:20px 0 30px;font-weight:300;color:#cfe0da;max-width:46ch;font-size:17px}
+.insta p strong{color:#fff;font-weight:500}
+.btn-coral{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn-coral:hover{background:#c9451f}
+.btn-light{background:transparent;border-color:#eef5f1;color:#eef5f1}
+.btn-light:hover{background:rgba(255,255,255,.12)}
+.insta-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.insta-photos a{display:block;border-radius:16px;overflow:hidden}
+.insta-photos img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 20%;transition:transform .6s ease}
+.insta-photos a:hover img{transform:scale(1.05)}
+@media(max-width:860px){.insta-grid{grid-template-columns:1fr;gap:34px}}
+.drawer-links{display:grid;grid-template-columns:1fr;gap:10px}
+.drawer-links a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--teal);border-radius:999px;color:var(--teal);text-decoration:none;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:10px 6px;text-align:center}
+.drawer-links a:hover{background:var(--sand)}
+.step a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.price{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:var(--teal);line-height:1}
+.tam{font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--muted);white-space:nowrap;background:#fff}
+.opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 2px}
+.opts .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.opt{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-size:14px;min-height:44px;color:var(--ink)}
+.opt[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ig-link{font-size:13.5px;color:var(--teal);font-weight:500;text-underline-offset:3px;margin-top:12px;display:inline-block;padding:6px 0}
+.img-dark{filter:grayscale(.9) brightness(.7) contrast(1.06)}
+.vitrine-note{margin-top:28px;font-size:14.5px;color:#4d5f5a;font-weight:300;max-width:72ch}
+.vitrine-note a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.drawer-total{display:flex;align-items:center;justify-content:space-between;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.drawer-total strong{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--teal);letter-spacing:0}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:#128c4b;color:#fff;padding:16px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;min-height:54px;text-decoration:none;text-align:center}
+.wa-btn:hover{background:#0d7340}
+.wa-btn.disabled{background:#b9c4be;pointer-events:none}
+.wa-btn svg{width:21px;height:21px;fill:currentColor;flex:none}
+.item .preco{display:block;font-weight:500;color:var(--teal);font-size:15px;margin-top:2px}
+details p a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#topo">Srta<span>.</span> <em>Bikini</em><small>moda praia</small></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#colecoes">Coleções</a>
+      <a href="#vitrine">Vitrine</a>
+      <a href="#como-pedir">Como pedir</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="https://wa.me/558194375823" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/srta.biquini?dmpr=eGtyNGUwZjhtcWc1" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <button class="bag-btn" id="openBag" type="button">Meu pedido <span class="bag-count" id="bagCount" hidden>0</span></button>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Verão o ano inteiro</p>
+      <h1>O mar te chama.<br><em>Vai de Srta. Bikini.</em></h1>
+      <p>Biquínis, maiôs, saídas e acessórios com preço na vitrine, pensados para o seu corpo, o seu ritmo e o seu próximo mergulho — do calçadão ao pôr do sol.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="#vitrine">Ver a vitrine</a>
+        <a class="btn btn-ghost" href="#colecoes">Coleções</a>
+      </div>
+      <p class="hero-social"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg> Siga a loja no Instagram: <a href="https://www.instagram.com/srta.biquini?dmpr=eGtyNGUwZjhtcWc1" target="_blank" rel="noopener">@srta.biquini</a> · Pedidos pelo <a href="https://wa.me/558194375823" target="_blank" rel="noopener">WhatsApp</a></p>
+    </div>
+    <div class="hero-img">
+      <img src="assets/hero.jpg" alt="Modelo de biquíni estampado colorido na beira do mar turquesa">
+      <div class="hero-tag">
+        <strong>Monte seu look</strong>
+        <span>Escolha as peças e envie o pedido prontinho pelo WhatsApp da loja.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <section id="colecoes">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Três jeitos de <em>entrar no mar</em></h2>
+        <p>Do biquíni ao maiô que vira body no fim da tarde, com acessórios para fechar o look — escolha por onde começar.</p>
+      </div>
+      <div class="cols">
+        <a class="col-card" href="#vitrine" data-goto-filter="biquinis">
+          <img src="assets/biquini.jpg" alt="Modelo de biquíni estampado colorido" loading="lazy">
+          <div class="label"><span>Ver peças</span><h3>Biquínis</h3></div>
+        </a>
+        <a class="col-card" href="#vitrine" data-goto-filter="maios">
+          <img src="assets/maio.jpg" alt="Modelo de maiô vermelho em praia de areia branca e mar turquesa" loading="lazy">
+          <div class="label"><span>Ver peças</span><h3>Maiôs</h3></div>
+        </a>
+        <a class="col-card" href="#vitrine" data-goto-filter="saidas">
+          <img src="assets/saida.jpg" alt="Modelo com saída de praia longa estampada na areia" loading="lazy">
+          <div class="label"><span>Ver peças</span><h3>Saídas de praia</h3></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="vitrine">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Vitrine <em>Srta. Bikini</em></h2>
+        <p>Preços reais da loja: toque no coração para favoritar, escolha a cor quando houver opções e adicione ao pedido. No fim, envie tudo pelo WhatsApp com um toque.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar peças">
+        <button class="chip" type="button" data-filter="todas" aria-pressed="true">Todas</button>
+        <button class="chip" type="button" data-filter="biquinis" aria-pressed="false">Biquínis</button>
+        <button class="chip" type="button" data-filter="maios" aria-pressed="false">Maiôs</button>
+        <button class="chip" type="button" data-filter="saidas" aria-pressed="false">Saídas</button>
+        <button class="chip" type="button" data-filter="acessorios" aria-pressed="false">Acessórios</button>
+        <button class="chip" type="button" data-filter="favoritos" aria-pressed="false">Favoritos</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="vitrine-note">As fotos da vitrine são ilustrativas: para ver a foto real de cada peça, toque em “Ver foto real no Instagram” no cartão dela. Preço e estoque são confirmados no atendimento pelo <a href="https://wa.me/558194375823" target="_blank" rel="noopener">WhatsApp da loja</a>.</p>
+    </div>
+  </section>
+
+  <section id="como-pedir">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Como <em>pedir</em></h2>
+        <p>Sem cadastro e sem complicação: você monta o pedido aqui e finaliza direto com a loja.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Escolha as peças</h3><p>Navegue pela vitrine, favorite o que amar e escolha a cor quando a peça tiver opções.</p></div>
+        <div class="step"><div class="n">2</div><h3>Monte o pedido</h3><p>Toque em “Meu pedido” para revisar peças, tamanhos, cores e o total.</p></div>
+        <div class="step"><div class="n">3</div><h3>Envie pelo WhatsApp</h3><p>Um toque abre o <a href="https://wa.me/558194375823" target="_blank" rel="noopener">WhatsApp da loja</a> com a mensagem pronta — é só enviar e combinar pagamento e entrega. Se preferir, fale pelo direct do <a href="https://www.instagram.com/srta.biquini?dmpr=eGtyNGUwZjhtcWc1" target="_blank" rel="noopener">Instagram @srta.biquini</a>.</p></div>
+      </div>
+
+      <div class="duo">
+        <div class="panel teal">
+          <h3>Qual tamanho é o seu?</h3>
+          <ul>
+            <li><strong>Tamanho definido:</strong> as peças com tamanho definido já vêm com ele no cartão (M, G ou único) — confira antes de adicionar.</li></atem:invoke>
+</atem:function_calls>
+            <li><strong>Entre dois tamanhos?</strong> No biquíni de amarrar, o menor costuma vestir melhor; no maiô, prefira o maior para não repuxar.</li>
+            <li><strong>Na dúvida, pergunte:</strong> mande suas medidas de busto, cintura e quadril no <a href="https://wa.me/558194375823" target="_blank" rel="noopener" style="color:#ffb59d">WhatsApp da loja</a> que a gente ajuda a escolher.</li>
+          </ul>
+        </div>
+        <div class="panel white">
+          <h3>Para a peça durar muitos verões</h3>
+          <ul>
+            <li>Enxágue em água fria logo depois do mar ou da piscina.</li>
+            <li>Lave à mão com sabão neutro, sem torcer.</li>
+            <li>Seque à sombra — sol direto desbota a estampa.</li>
+            <li>Evite contato com protetor e bronzeador ainda molhados no tecido.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="instagram" class="insta">
+    <div class="wrap insta-grid">
+      <div>
+        <h2>A loja também vive no <em>Instagram</em></h2>
+        <p>Novidades, reposições e looks novos aparecem primeiro no <strong>@srta.biquini</strong>. Somos uma loja online de moda praia de Olinda/PE — o atendimento é pelo WhatsApp e pelo direct do Instagram, do primeiro “oi” à entrega.</p>
+        <div class="cta-row">
+          <a class="btn btn-coral" href="https://www.instagram.com/srta.biquini?dmpr=eGtyNGUwZjhtcWc1" target="_blank" rel="noopener">Seguir @srta.biquini</a>
+          <a class="btn btn-light" href="https://wa.me/558194375823" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <a class="btn btn-light" href="#vitrine">Montar meu pedido</a>
+        </div>
+      </div>
+      <div class="insta-photos">
+        <a href="https://www.instagram.com/srta.biquini?dmpr=eGtyNGUwZjhtcWc1" target="_blank" rel="noopener" aria-label="Ver o Instagram da Srta. Bikini"><img src="assets/hero.jpg" alt="Biquíni estampado colorido na beira do mar" loading="lazy"></a>
+        <a href="https://www.instagram.com/srta.biquini?dmpr=eGtyNGUwZjhtcWc1" target="_blank" rel="noopener" aria-label="Ver o Instagram da Srta. Bikini"><img src="assets/maio.jpg" alt="Maiô vermelho em praia de areia branca" loading="lazy"></a>
+        <a href="https://www.instagram.com/srta.biquini?dmpr=eGtyNGUwZjhtcWc1" target="_blank" rel="noopener" aria-label="Ver o Instagram da Srta. Bikini"><img src="assets/saida.jpg" alt="Saída de praia longa estampada" loading="lazy"></a>
+        <a href="https://www.instagram.com/srta.biquini?dmpr=eGtyNGUwZjhtcWc1" target="_blank" rel="noopener" aria-label="Ver o Instagram da Srta. Bikini"><img src="assets/look3.jpg" alt="Biquíni cortininha listrado colorido" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="duvidas">
+    <div class="wrap">
+      <div class="sec-head"><h2>Dúvidas <em>frequentes</em></h2></div>
+      <div class="faq">
+        <details>
+          <summary>Como finalizo a compra?</summary>
+          <p>Monte o pedido na vitrine e toque em “Enviar pedido pelo WhatsApp”: a conversa com a loja abre com a mensagem pronta, com peças, tamanhos, cores e total. Por lá você confirma disponibilidade, pagamento e entrega. Se preferir, copie a mensagem e envie pelo direct do <a href="https://www.instagram.com/srta.biquini?dmpr=eGtyNGUwZjhtcWc1" target="_blank" rel="noopener">Instagram @srta.biquini</a>.</p>
+        </details>
+        <details>
+          <summary>Posso escolher a cor da peça?</summary>
+          <p>Pode. Quando a peça tem mais de uma cor — como o maiô verde e azul ou a saída de tule curta —, as opções aparecem no cartão dela na vitrine e a cor escolhida já vai na mensagem do pedido. A disponibilidade de cada cor é confirmada no atendimento.</p>
+        </details>
+        <details>
+          <summary>E se o tamanho não servir?</summary>
+          <p>Fale com a loja assim que receber a peça, com a etiqueta no lugar, para combinar a troca de tamanho conforme a disponibilidade.</p>
+        </details>
+        <details>
+          <summary>Os preços da vitrine são os finais?</summary>
+          <p>São os preços anunciados pela loja no Instagram. Como estoque e preço podem mudar, a confirmação final acontece no atendimento pelo <a href="https://wa.me/558194375823" target="_blank" rel="noopener">WhatsApp</a>, junto com a forma de pagamento e a entrega.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#topo">Srta<span>.</span> <em>Bikini</em><small>moda praia</small></a>
+        <p>Moda praia para mulheres que vivem o verão do seu jeito — com cor, conforto e pé na areia. Loja online de Olinda/PE: pedidos pelo <a href="https://wa.me/558194375823" target="_blank" rel="noopener">WhatsApp</a> e novidades no Instagram <a href="https://www.instagram.com/srta.biquini?dmpr=eGtyNGUwZjhtcWc1" target="_blank" rel="noopener">@srta.biquini</a>.</p>
+      </div>
+      <nav aria-label="Navegação do rodapé">
+        <a href="#colecoes">Coleções</a>
+        <a href="#vitrine">Vitrine</a>
+        <a href="#como-pedir">Como pedir</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="https://wa.me/558194375823" target="_blank" rel="noopener">WhatsApp da loja</a>
+        <a href="https://www.instagram.com/srta.biquini?dmpr=eGtyNGUwZjhtcWc1" target="_blank" rel="noopener">Instagram @srta.biquini</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="year"></span> Srta. Bikini — moda praia</span>
+      <span>Feito para dias de sol</span>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Meu pedido" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>Meu pedido</h3>
+    <button class="close" id="closeBag" type="button" aria-label="Fechar pedido">×</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="drawer-total"><span>Total</span><strong id="drawerTotal">R$ 0,00</strong></div>
+    <a class="wa-btn disabled" id="sendWhats" href="https://wa.me/558194375823" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>Enviar pedido pelo WhatsApp</a>
+    <button class="copy-btn" id="copyOrder" type="button" disabled>Copiar mensagem do pedido</button>
+    <div class="drawer-links">
+      <a href="https://www.instagram.com/srta.biquini?dmpr=eGtyNGUwZjhtcWc1" target="_blank" rel="noopener">Abrir o Instagram da loja</a>
+    </div>
+    <p>O WhatsApp da loja abre com a mensagem pronta — é só enviar para confirmar disponibilidade, pagamento e entrega.</p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var WHATS = 'https://wa.me/558194375823';
+var PECAS = [
+  {id:'maio-verde-azul', nome:'Maiô Verde e Azul', cat:'maios', catLabel:'Maiô', img:'assets/maio.jpg',
+   alt:'Foto ilustrativa de maiô na praia', desc:'Maiô nas cores verde e azul, para arrasar do mergulho ao pôr do sol.',
+   preco:149.90, tamanho:'M', cores:['Verde','Azul'], post:'https://www.instagram.com/p/Dc4OjtEBTcm/'},
+  {id:'biquini-preto', nome:'Biquíni Preto', cat:'biquinis', catLabel:'Biquíni', img:'assets/biquini.jpg',
+   alt:'Foto ilustrativa de biquíni escuro', desc:'O pretinho básico que não pode faltar no guarda-roupa de praia.',
+   preco:39.99, tamanho:'Único', cores:null, post:'https://www.instagram.com/p/Dcv9yD6BkBx/'},
+  {id:'biquini-roxo', nome:'Biquíni Roxo', cat:'biquinis', catLabel:'Biquíni', img:'assets/look3.jpg',
+   alt:'Foto ilustrativa de biquíni colorido', desc:'Biquíni roxo tamanho G, cor marcante para dias de sol.',
+   preco:109.90, tamanho:'G', cores:null, post:'https://www.instagram.com/p/DctXBWOBXWx/'},
+  {id:'biquini-azul-serenity', nome:'Biquíni Azul Serenity', cat:'biquinis', catLabel:'Biquíni', img:'assets/hero.jpg',
+   alt:'Foto ilustrativa de biquíni na beira do mar', desc:'Biquíni tamanho G em azul serenity, leve como brisa do mar.',
+   preco:109.90, tamanho:'G', cores:null, post:'https://www.instagram.com/p/DctWg4lB2_T/'},
+  {id:'biquini-rosa', nome:'Biquíni Rosa', cat:'biquinis', catLabel:'Biquíni', img:'assets/look2.jpg',
+   alt:'Foto ilustrativa de peça em tom coral na praia', desc:'Modelo atemporal tamanho M, em rosa pink ou rosa coral.',
+   preco:119.90, tamanho:'M', cores:['Rosa pink','Rosa coral'], post:'https://www.instagram.com/p/DctUnzlBUSM/'},
+  {id:'saida-tule-curta', nome:'Saída de Tule Curta', cat:'saidas', catLabel:'Saída de praia', img:'assets/saida.jpg',
+   alt:'Foto ilustrativa de saída de praia estampada', desc:'Saída de banho em tule curta, tamanho único: rosa poá, preto ou estampado.',
+   preco:39.90, tamanho:'Único', cores:['Rosa poá','Preto','Estampado'], post:'https://www.instagram.com/p/DctUcl3hhBj/'},
+  {id:'saida-tule-preta', nome:'Saída de Tule Preta', cat:'saidas', catLabel:'Saída de praia', img:'assets/saida.jpg', imgClass:'img-dark',
+   alt:'Foto ilustrativa de saída de praia em tom escuro', desc:'Saída em tule preto para completar o look pretinho básico.',
+   preco:39.90, tamanho:null, cores:null, post:'https://www.instagram.com/p/Dcv9yD6BkBx/'},
+  {id:'oculos-sol', nome:'Óculos de Sol', cat:'acessorios', catLabel:'Acessório', img:'assets/look1.jpg',
+   alt:'Foto ilustrativa de óculos de sol em look de praia', desc:'Óculos de sol para fechar o look com estilo.',
+   preco:49.90, tamanho:null, cores:null, post:'https://www.instagram.com/p/DctWR34Bmla/'}
+];
+var filtro = 'todas';
+var favoritos = {};
+var coresSel = {};
+var pedido = [];
+var grid = document.getElementById('grid');
+
+function precoFmt(v){ return 'R$ ' + v.toFixed(2).replace('.', ','); }
+function peca(id){ return PECAS.filter(function(x){return x.id===id;})[0]; }
+function corAtual(p){ return p.cores ? (coresSel[p.id] || p.cores[0]) : null; }
+function coracao(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4 1 4.4 2.6C13 6 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>';}
+
+function renderGrid(){
+  var lista = PECAS.filter(function(p){
+    if(filtro==='todas') return true;
+    if(filtro==='favoritos') return !!favoritos[p.id];
+    return p.cat===filtro;
+  });
+  if(!lista.length){
+    grid.innerHTML = '<p class="empty">Nenhuma peça aqui ainda — toque no coração de uma peça para favoritá-la.</p>';
+    return;
+  }
+  grid.innerHTML = lista.map(function(p){
+    var cor = corAtual(p);
+    var coresHtml = '';
+    if(p.cores){
+      coresHtml = '<div class="opts" role="group" aria-label="Cor de '+p.nome+'"><span class="lbl">Cor</span>'
+        + p.cores.map(function(c){
+            return '<button class="opt" type="button" data-cor="'+c+'" data-id="'+p.id+'" aria-pressed="'+(c===cor)+'">'+c+'</button>';
+          }).join('')
+        + '</div>';
+    }
+    var tamHtml = p.tamanho ? '<span class="tam">Tamanho '+p.tamanho+'</span>' : '';
+    return '<article class="card">'
+      + '<div class="ph"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy"'+(p.imgClass?' class="'+p.imgClass+'"':'')+'>'
+      + '<button class="fav" type="button" data-fav="'+p.id+'" aria-pressed="'+!!favoritos[p.id]+'" aria-label="Favoritar '+p.nome+'">'+coracao()+'</button></div>'
+      + '<div class="body"><span class="cat">'+p.catLabel+'</span><h3>'+p.nome+'</h3>'
+      + '<p class="desc">'+p.desc+'</p>'
+      + '<div class="price-row"><span class="price">'+precoFmt(p.preco)+'</span>'+tamHtml+'</div>'
+      + coresHtml
+      + '<button class="add" type="button" data-add="'+p.id+'">Adicionar ao pedido</button>'
+      + '<a class="ig-link" href="'+p.post+'" target="_blank" rel="noopener">Ver foto real no Instagram ↗</a>'
+      + '</div></article>';
+  }).join('');
+}
+
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(function(){t.classList.remove('show');}, 2600);
+}
+
+function totalPedido(){
+  return pedido.reduce(function(soma,item){ return soma + peca(item.id).preco; }, 0);
+}
+
+function mensagemPedido(){
+  var linhas = pedido.map(function(item){
+    var p = peca(item.id);
+    var detalhes = [];
+    if(p.tamanho) detalhes.push('tamanho ' + p.tamanho);
+    if(item.cor) detalhes.push('cor ' + item.cor.toLowerCase());
+    return '• ' + p.nome + (detalhes.length ? ' (' + detalhes.join(', ') + ')' : '') + ' — ' + precoFmt(p.preco);
+  });
+  return 'Olá, Srta. Bikini! Quero pedir:\n' + linhas.join('\n')
+    + '\nTotal: ' + precoFmt(totalPedido())
+    + '\nPode me confirmar disponibilidade, pagamento e entrega?';
+}
+
+function renderPedido(){
+  var box = document.getElementById('drawerItems');
+  var count = document.getElementById('bagCount');
+  count.hidden = pedido.length===0;
+  count.textContent = pedido.length;
+  document.getElementById('copyOrder').disabled = pedido.length===0;
+  document.getElementById('drawerTotal').textContent = precoFmt(totalPedido());
+  var wa = document.getElementById('sendWhats');
+  if(pedido.length){
+    wa.href = WHATS + '?text=' + encodeURIComponent(mensagemPedido());
+    wa.classList.remove('disabled');
+    wa.setAttribute('aria-disabled','false');
+  } else {
+    wa.href = WHATS;
+    wa.classList.add('disabled');
+    wa.setAttribute('aria-disabled','true');
+  }
+  if(!pedido.length){
+    box.innerHTML = '<p class="drawer-empty">Seu pedido está vazio.<br>Escolha uma peça na vitrine para começar.</p>';
+    return;
+  }
+  box.innerHTML = pedido.map(function(item,i){
+    var p = peca(item.id);
+    var detalhes = [p.catLabel];
+    if(p.tamanho) detalhes.push('Tamanho ' + p.tamanho);
+    if(item.cor) detalhes.push(item.cor);
+    return '<div class="item"><img src="'+p.img+'" alt=""'+(p.imgClass?' class="'+p.imgClass+'"':'')+'>'
+      + '<div><h4>'+p.nome+'</h4><span>'+detalhes.join(' · ')+'</span>'
+      + '<span class="preco">'+precoFmt(p.preco)+'</span></div>'
+      + '<button class="remove" type="button" data-remove="'+i+'">Remover</button></div>';
+  }).join('');
+}
+
+grid.addEventListener('click', function(e){
+  var fav = e.target.closest('[data-fav]');
+  if(fav){
+    var id = fav.getAttribute('data-fav');
+    favoritos[id] = !favoritos[id];
+    if(filtro==='favoritos') renderGrid();
+    else fav.setAttribute('aria-pressed', !!favoritos[id]);
+    return;
+  }
+  var corBtn = e.target.closest('[data-cor]');
+  if(corBtn){
+    coresSel[corBtn.getAttribute('data-id')] = corBtn.getAttribute('data-cor');
+    renderGrid();
+    return;
+  }
+  var add = e.target.closest('[data-add]');
+  if(add){
+    var p = peca(add.getAttribute('data-add'));
+    var cor = corAtual(p);
+    var existe = pedido.some(function(i){return i.id===p.id && i.cor===cor;});
+    if(existe){ toast('Essa peça já está no pedido' + (cor ? ' nessa cor.' : '.')); return; }
+    pedido.push({id:p.id, cor:cor});
+    renderPedido();
+    add.classList.add('added');
+    add.textContent = 'Adicionado ✓';
+    setTimeout(function(){ add.classList.remove('added'); add.textContent='Adicionar ao pedido'; }, 1600);
+    toast(p.nome + (cor ? ' (' + cor + ')' : '') + ' entrou no pedido.');
+  }
+});
+
+function setFiltro(f){
+  filtro = f;
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.setAttribute('aria-pressed', c.getAttribute('data-filter')===f);
+  });
+  renderGrid();
+}
+document.querySelectorAll('.chip').forEach(function(chip){
+  chip.addEventListener('click', function(){ setFiltro(chip.getAttribute('data-filter')); });
+});
+document.querySelectorAll('[data-goto-filter]').forEach(function(link){
+  link.addEventListener('click', function(){ setFiltro(link.getAttribute('data-goto-filter')); });
+});
+
+var drawer = document.getElementById('drawer');
+var scrim = document.getElementById('scrim');
+function abrirPedido(){ drawer.classList.add('open'); scrim.classList.add('open'); drawer.setAttribute('aria-hidden','false'); }
+function fecharPedido(){ drawer.classList.remove('open'); scrim.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); }
+document.getElementById('openBag').addEventListener('click', abrirPedido);
+document.getElementById('closeBag').addEventListener('click', fecharPedido);
+scrim.addEventListener('click', fecharPedido);
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') fecharPedido(); });
+
+document.getElementById('drawerItems').addEventListener('click', function(e){
+  var r = e.target.closest('[data-remove]');
+  if(!r) return;
+  pedido.splice(Number(r.getAttribute('data-remove')), 1);
+  renderPedido();
+});
+
+document.getElementById('copyOrder').addEventListener('click', function(){
+  var texto = mensagemPedido();
+  function ok(){ toast('Mensagem copiada! Cole no WhatsApp ou no direct da loja.'); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = texto; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); ok(); }
+    catch(err){ toast('Não consegui copiar automaticamente.'); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(ok, fallback);
+  } else fallback();
+});
+
+var frases = ['biquínis','maiôs','saídas de praia','acessórios','pé na areia','mar turquesa','pôr do sol','@srta.biquini'];
+var seq = frases.concat(frases).map(function(f){return '<span>'+f+' ✺</span>';}).join('');
+document.getElementById('marqueeTrack').innerHTML = seq + seq;
+document.getElementById('year').textContent = new Date().getFullYear();
+
+renderGrid();
+renderPedido();
+</script>
+</body>
+</html>
