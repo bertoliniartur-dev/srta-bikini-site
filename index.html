@@ -627,6 +627,84 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 renderGrid();
 renderPedido();
+
+/* Catálogo editável: planilha "Srta. Bikini — Produtos" no Google Sheets.
+   Editar preço/nome/cores/ativo na planilha atualiza a vitrine sem mexer no código.
+   Se a busca falhar (planilha privada, sem internet etc.), ficam os produtos embutidos acima. */
+var PLANILHA_CSV = 'https://docs.google.com/spreadsheets/d/1Fjbnu87YrNCtu92KkVHL38NiRm6UE1-MrcFdKdr5Zjs/gviz/tq?tqx=out:csv&sheet=Produtos';
+var CAT_LABELS = {biquinis:'Biquíni', maios:'Maiô', saidas:'Saída de praia', acessorios:'Acessório'};
+
+function parseCSV(texto){
+  var linhas = [], linha = [], campo = '', aspas = false;
+  for(var i=0;i<texto.length;i++){
+    var c = texto[i];
+    if(aspas){
+      if(c==='"'){ if(texto[i+1]==='"'){ campo+='"'; i++; } else aspas=false; }
+      else campo += c;
+    } else if(c==='"') aspas = true;
+    else if(c===','){ linha.push(campo); campo=''; }
+    else if(c==='\n' || c==='\r'){
+      if(c==='\r' && texto[i+1]==='\n') i++;
+      linha.push(campo); campo='';
+      if(linha.length>1 || linha[0].trim()!=='') linhas.push(linha);
+      linha = [];
+    } else campo += c;
+  }
+  linha.push(campo);
+  if(linha.length>1 || linha[0].trim()!=='') linhas.push(linha);
+  return linhas;
+}
+function parsePreco(v){
+  v = String(v||'').replace(/[R$\s]/g,'');
+  if(v.indexOf(',')>-1) v = v.replace(/\./g,'').replace(',','.');
+  var n = parseFloat(v);
+  return isNaN(n) ? null : n;
+}
+function lista(v){
+  v = String(v||'').trim();
+  if(!v) return null;
+  return v.split(';').map(function(s){return s.trim();}).filter(Boolean);
+}
+function produtosDaPlanilha(texto){
+  var linhas = parseCSV(texto);
+  if(linhas.length<2) return null;
+  var cab = linhas[0].map(function(h){return h.trim().toLowerCase();});
+  function col(nome){ return cab.indexOf(nome); }
+  var produtos = [];
+  for(var i=1;i<linhas.length;i++){
+    var r = linhas[i];
+    function val(nome){ var j=col(nome); return j>-1 ? String(r[j]||'').trim() : ''; }
+    if(val('ativo').toLowerCase()!=='sim') continue;
+    var preco = parsePreco(val('preco'));
+    if(!val('id') || !val('nome') || preco===null) continue;
+    var base = peca(val('id')) || {};
+    var tamanhos = lista(val('tamanhos'));
+    produtos.push({
+      id: val('id'),
+      nome: val('nome'),
+      cat: val('categoria') || base.cat || 'biquinis',
+      catLabel: CAT_LABELS[val('categoria')] || base.catLabel || 'Peça',
+      img: val('imagem') || base.img || 'assets/hero.jpg',
+      imgClass: base.imgClass,
+      alt: base.alt || ('Foto ilustrativa de ' + val('nome').toLowerCase()),
+      desc: base.desc || '',
+      preco: preco,
+      tamanho: tamanhos ? tamanhos.join(' / ') : null,
+      cores: lista(val('cores')),
+      post: val('link_instagram') || base.post || 'https://www.instagram.com/srta.biquini'
+    });
+  }
+  return produtos.length ? produtos : null;
+}
+if(window.fetch){
+  fetch(PLANILHA_CSV).then(function(resp){
+    if(!resp.ok) throw new Error('planilha indisponível');
+    return resp.text();
+  }).then(function(texto){
+    var produtos = produtosDaPlanilha(texto);
+    if(produtos){ PECAS = produtos; renderGrid(); renderPedido(); }
+  }).catch(function(){ /* mantém os produtos embutidos */ });
+}
 </script>
 </body>
 </html>
