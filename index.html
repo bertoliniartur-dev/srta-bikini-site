@@ -413,8 +413,10 @@ details p a{color:var(--teal);font-weight:500;text-underline-offset:3px}
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="images.js"></script>
 <script>
 var WHATS = 'https://wa.me/558194375823';
+document.querySelectorAll('img[src^="assets/"]').forEach(function(im){im.src=window.srtaImg(im.getAttribute('src'));});
 var PECAS = [
   {id:'maio-verde-azul', nome:'Maiô Verde e Azul', cat:'maios', catLabel:'Maiô', img:'assets/maio.jpg',
    alt:'Foto ilustrativa de maiô na praia', desc:'Maiô nas cores verde e azul, para arrasar do mergulho ao pôr do sol.',
@@ -474,7 +476,7 @@ function renderGrid(){
     }
     var tamHtml = p.tamanho ? '<span class="tam">Tamanho '+p.tamanho+'</span>' : '';
     return '<article class="card">'
-      + '<div class="ph"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy"'+(p.imgClass?' class="'+p.imgClass+'"':'')+'>'
+      + '<div class="ph"><img src="'+window.srtaImg(p.img)+'" alt="'+p.alt+'" loading="lazy"'+(p.imgClass?' class="'+p.imgClass+'"':'')+'>'
       + '<button class="fav" type="button" data-fav="'+p.id+'" aria-pressed="'+!!favoritos[p.id]+'" aria-label="Favoritar '+p.nome+'">'+coracao()+'</button></div>'
       + '<div class="body"><span class="cat">'+p.catLabel+'</span><h3>'+p.nome+'</h3>'
       + '<p class="desc">'+p.desc+'</p>'
@@ -537,7 +539,7 @@ function renderPedido(){
     var detalhes = [p.catLabel];
     if(p.tamanho) detalhes.push('Tamanho ' + p.tamanho);
     if(item.cor) detalhes.push(item.cor);
-    return '<div class="item"><img src="'+p.img+'" alt=""'+(p.imgClass?' class="'+p.imgClass+'"':'')+'>'
+    return '<div class="item"><img src="'+window.srtaImg(p.img)+'" alt=""'+(p.imgClass?' class="'+p.imgClass+'"':'')+'>'
       + '<div><h4>'+p.nome+'</h4><span>'+detalhes.join(' · ')+'</span>'
       + '<span class="preco">'+precoFmt(p.preco)+'</span></div>'
       + '<button class="remove" type="button" data-remove="'+i+'">Remover</button></div>';

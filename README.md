@@ -20,3 +20,6 @@ Para atualizar, edite a planilha (colunas: `id`, `nome`, `categoria`, `preco`, `
 - `categoria`: `biquinis`, `maios`, `saidas` ou `acessorios`
 - `ativo`: `sim` mostra na vitrine, `não` esconde
 - A planilha precisa estar compartilhada como “qualquer pessoa com o link pode ver” para o site conseguir ler. Se a leitura falhar, o site usa os produtos embutidos no `index.html` como reserva.
+
+## Imagens
+As 7 fotos atuais estão otimizadas em WebP dentro de `images.js` (cerca de 490 KB no total), para o site funcionar direto do repositório, sem precisar enviar a pasta `assets/`. Na planilha, a coluna `imagem` pode continuar com os nomes atuais (`assets/hero.jpg`, `assets/maio.jpg` etc.) ou receber o link público de uma foto nova.
